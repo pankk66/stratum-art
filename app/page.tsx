@@ -58,7 +58,7 @@ const NEW_GALLERY = [
 
 export default function Home() {
   const logoRef = useRef<HTMLDivElement>(null);
-  const [selectedArt, setSelectedArt] = useState<string | null>(null); // Храним уникальный ключ (src), чтобы избежать конфликтов ID
+  const [selectedArt, setSelectedArt] = useState<any | null>(null);// Храним уникальный ключ (src), чтобы избежать конфликтов ID
 
   useEffect(() => {
     if (!logoRef.current) return;
@@ -100,12 +100,12 @@ export default function Home() {
     const isSelected = selectedArt === art.src;
     return (
       <div
-        onClick={() => setSelectedArt(isSelected ? null : art.src)}
+        onClick={() => setSelectedArt(isSelected ? null : art)}
         className={`relative cursor-pointer transition-all duration-500 ease-in-out border bg-black
           ${isSelected 
-            ? 'z-50 scale-125 md:scale-150 shadow-[0_0_50px_rgba(255,255,255,0.2)] border-white grayscale-0' 
-            : 'z-10 border-gray-800 grayscale hover:grayscale-0 hover:scale-105'
-          }
+           ? 'z-10 border-white grayscale-0' 
+           : 'z-10 border-gray-800 grayscale hover:grayscale-0 hover:scale-105'
+}
         `}
       >
         <div className="aspect-[3/4] relative overflow-hidden w-full h-full">
@@ -120,7 +120,7 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen bg-black text-white font-mono overflow-x-hidden md:cursor-none">
+    <main className={`min-h-screen bg-black text-white font-mono overflow-x-hidden ${selectedArt ? 'md:cursor-auto' : 'md:cursor-none'}`}>
       
       {/* Курсор */}
       <div
@@ -294,6 +294,44 @@ export default function Home() {
           <div className="text-xs text-gray-600 max-w-[250px]">Персонаж вымышлен. Изображения созданы с помощью AI. Смотрите ближе.</div>
         </footer>
       </div>
+      {/* МОДАЛЬНОЕ ОКНО (УВЕЛИЧЕНИЕ В ЦЕНТР) */}
+      {selectedArt && (
+        <div 
+          className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-4 md:p-10 transition-opacity duration-300 cursor-auto"
+          onClick={() => setSelectedArt(null)} 
+        >
+          {/* Кнопка закрытия */}
+          <button 
+            className="absolute top-6 right-6 text-white text-5xl hover:text-lime-400 transition-colors z-[110]"
+            onClick={(e) => { e.stopPropagation(); setSelectedArt(null); }}
+          >
+            ×
+          </button>
+          
+          {/* Контейнер для картинки и текста */}
+          <div 
+            className="relative w-full max-w-4xl h-[75vh] flex flex-col items-center justify-center animate-fade-in"
+            onClick={(e) => e.stopPropagation()} 
+          >
+            {/* Картинка */}
+            <div className="relative w-full h-full flex-1">
+              <Image 
+                src={selectedArt.src} 
+                alt={selectedArt.title} 
+                fill 
+                className="object-contain" 
+              />
+            </div>
+            
+            {/* Подпись под картиной */}
+            <div className="w-full mt-4 text-center border-t border-gray-800 pt-4">
+              <h3 className="text-2xl md:text-4xl font-bold text-white mb-2">{selectedArt.title}</h3>
+              <p className="text-gray-400 font-accent text-sm md:text-base uppercase tracking-widest">{selectedArt.desc}</p>
+            </div>
+          </div>
+        </div>
+      )}
+    
     </main>
   );
 }
