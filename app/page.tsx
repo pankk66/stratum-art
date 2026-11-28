@@ -22,7 +22,7 @@ const EARLY_GALLERY = [
   { id: 5, src: "/images/old-5.jpg", title: "Слой Х", desc: "Ранние работы. 2024" },
   { id: 6, src: "/images/old-6.jpg", title: "Начало", desc: "Ранние работы. 2024" },
   // НОВЫЕ ТРИ КАРТИНЫ:
-  { id: 7, src: "/images/old-7.jpg", title: "МГолубая бездна", desc: "Ранние работы. 2024" },
+  { id: 7, src: "/images/old-7.jpg", title: "Голубая бездна", desc: "Ранние работы. 2024" },
   { id: 8, src: "/images/old-8.jpg", title: "Ночные огни", desc: "Ранние работы. 2024" },
   { id: 9, src: "/images/old-9.jpg", title: "Архивы памяти", desc: "Ранние работы. 2024" },
   { id: 10, src: "/images/old-10.jpg", title: "Память", desc: "Ранние работы. 2024" },
